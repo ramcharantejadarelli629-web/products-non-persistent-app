@@ -5,7 +5,24 @@ const app = express();
 // middleware
 app.use(express.json());
 
-const products = [];
+const products = [
+  { id: 1, name: "Laptop", price: 50000 },
+  { id: 2, name: "Headphones", price: 2500 },
+];
+
+// Root route
+app.get("/", (req, res) => {
+  res.status(200).json({
+    message: "Products Non-Persistent API is running",
+    endpoints: {
+      listProducts: "GET /products",
+      getProduct: "GET /products/:id",
+      createProduct: "POST /products",
+      updateProduct: "PUT /products/:id",
+      deleteProduct: "DELETE /products/:id",
+    },
+  });
+});
 
 // ================= CRUD =================
 
